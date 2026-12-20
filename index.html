@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chúc mừng sinh nhật em ♡</title>
+  <meta name="description" content="Một món quà nhỏ gửi em nhân ngày sinh nhật thật đặc biệt.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <!-- Ambient soft bokeh orbs -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="bokeh bokeh-1"></div>
+    <div class="bokeh bokeh-2"></div>
+    <div class="bokeh bokeh-3"></div>
+  </div>
+
+  <!-- Gentle drifting rose petals & golden sparkles canvas -->
+  <canvas id="petal-canvas" aria-hidden="true"></canvas>
+
+  <!-- Background audio -->
+  <audio id="bg-music" src="./assets/music.mp3" loop preload="auto"></audio>
+
+  <!-- Floating music controller -->
+  <button id="music-toggle" class="music-pill" type="button" aria-label="Bật hoặc tắt nhạc nền" aria-pressed="false">
+    <span class="equalizer" aria-hidden="true">
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+    </span>
+    <span id="music-label" class="music-label">Bật nhạc nền</span>
+  </button>
+
+  <!-- Keepsake envelope opening overlay -->
+  <div id="envelope-overlay" class="envelope-overlay" role="dialog" aria-modal="true" aria-labelledby="envelope-title">
+    <div class="envelope-stage">
+      <div class="envelope-card" id="envelope-trigger" role="button" tabindex="0" aria-label="Mở thiệp sinh nhật và bật nhạc nền">
+        <div class="envelope-back"></div>
+        <div class="envelope-letter-peek">
+          <span class="peek-script">Happy Birthday</span>
+        </div>
+        <div class="envelope-pocket"></div>
+        <div class="envelope-flap"></div>
+        <div class="wax-seal" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="envelope-copy">
+        <p class="envelope-eyebrow">Happy Birthday</p>
+        <h1 id="envelope-title" class="envelope-title">Gửi em, cô gái anh thương</h1>
+        <p class="envelope-subtitle">Một món quà nhỏ cho ngày sinh nhật thật đặc biệt</p>
+        <button id="open-btn" class="open-btn" type="button">
+          <svg class="btn-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 18V5l12-2v13"/>
+            <circle cx="6" cy="18" r="3"/>
+            <circle cx="18" cy="16" r="3"/>
+          </svg>
+          <span>Mở thiệp &amp; bật nhạc</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main birthday keepsake spread -->
+  <main id="main-content" class="page-wrapper" aria-hidden="true">
+    <div class="editorial-spread">
+      <!-- Left sticky polaroid portrait column -->
+      <aside class="portrait-column">
+        <figure class="polaroid-card" id="polaroid-card" tabindex="0" role="button" aria-label="Xem ảnh kỷ niệm lớn hơn">
+          <span class="washi-tape" aria-hidden="true"></span>
+          <span class="photo-tag" aria-hidden="true">Happy Birthday</span>
+          <div class="photo-frame">
+            <img src="./assets/img.jpg" alt="Cô gái anh thương" class="portrait-img" id="portrait-img">
+          </div>
+          <figcaption class="polaroid-caption">
+            <span class="caption-text">Cô gái anh thương</span>
+            <span class="caption-heart" aria-hidden="true">♡</span>
+          </figcaption>
+          <span class="corner-sparkle corner-sparkle-tr" aria-hidden="true">✦</span>
+          <span class="corner-sparkle corner-sparkle-bl" aria-hidden="true">✧</span>
+        </figure>
+        <p class="portrait-hint">Chạm vào ảnh để thả tim hoặc phóng to</p>
+      </aside>
+
+      <!-- Right birthday letter column -->
+      <article class="letter-card" aria-label="Lời chúc sinh nhật">
+        <header class="letter-header">
+          <p class="letter-eyebrow">Happy Birthday</p>
+          <h2 class="letter-heading">Gửi em nhân ngày sinh nhật</h2>
+          <div class="gold-divider" aria-hidden="true">
+            <span class="divider-line"></span>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" class="divider-heart">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+            </svg>
+            <span class="divider-line"></span>
+          </div>
+        </header>
+
+        <section id="letter-content" class="letter-body" aria-live="off"></section>
+
+        <div id="closing-ornament" class="closing-ornament" aria-hidden="true">
+          <span>— Mãi thương em ♡ —</span>
+        </div>
+
+        <footer class="letter-footer">
+          <button id="skip-btn" class="control-btn control-btn-secondary" type="button">
+            Hiện toàn bộ lời chúc
+          </button>
+          <button id="replay-btn" class="control-btn control-btn-primary" type="button">
+            Đọc lại từ đầu
+          </button>
+        </footer>
+      </article>
+    </div>
+  </main>
+
+  <!-- Photo lightbox modal -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Ảnh kỷ niệm phóng to" hidden>
+    <button id="lightbox-close" class="lightbox-close" type="button" aria-label="Đóng ảnh phóng to">×</button>
+    <figure class="lightbox-figure">
+      <div class="lightbox-photo-frame">
+        <img src="./assets/img.jpg" alt="Cô gái anh thương" class="lightbox-img">
+      </div>
+      <figcaption class="lightbox-caption">Cô gái anh thương ♡</figcaption>
+    </figure>
+  </div>
+
+  <!-- Heart burst layer -->
+  <div id="heart-layer" class="heart-layer" aria-hidden="true"></div>
+</body>
+</html>
